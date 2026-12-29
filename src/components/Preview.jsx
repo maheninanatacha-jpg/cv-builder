@@ -1,7 +1,8 @@
 import formatPeriod from "../utils/formatPeriod";
 
 export default function Preview({ info, education, experience }) {
-
+    const filledEducation = education.filter((item) => item.school || item.degree);
+    const filledExperience = experience.filter((item) => item.company || item.position);
     return (
         <article className="self-start rounded-lg bg-white p-8 wrap-break-word shadow-lg print:rounded-none print:p-[15mm] print:box-decoration-clone">
             <h1 className="text-3xl font-bold">{info.name || "Votre nom"}</h1>
@@ -12,7 +13,7 @@ export default function Preview({ info, education, experience }) {
             {education.length > 0 && (
                 <section className="mt-6">
                     <h2 className="border-b text-xl font-bold">Formation</h2>
-                    {education.map((item) => (
+                    {filledEducation.map((item) => (
                         <div key={item.id} className="mt-3">
                             <h3 className="font-semibold">{item.degree}</h3>
                             <p>{item.school}</p>
@@ -27,7 +28,7 @@ export default function Preview({ info, education, experience }) {
             {experience.length > 0 && (
                 <section className="mt-6">
                     <h2 className="border-b text-xl font-bold">Expériences professionnelles</h2>
-                    {experience.map((item) => (
+                    {filledExperience.map((item) => (
                         <div key={item.id} className="mt-3">
                             <h3 className="font-semibold">{item.position}</h3>
                             <p>{item.company}</p>

@@ -51,32 +51,23 @@ function App() {
 
   //##############################################################################################
   return (
-    <main className="grid gap-8 p-6 lg:grid-cols-2 print:block print:p-0">
+   <main className="mx-auto grid max-w-6xl gap-8 p-6 lg:grid-cols-[2fr_3fr] print:block print:p-0">
   <div className="space-y-8 print:hidden">
-    <button
-      type="button"
-      onClick={() => window.print()}
-      className="rounded-lg bg-indigo-600 px-4 py-2 text-white"
-    >
+    <button type="button" onClick={() => window.print()}
+      className="rounded-md bg-pen px-4 py-2 font-semibold text-white">
       Télécharger en PDF
     </button>
-        
-        <GeneralInfo info={info} onChange={setInfo} />
-        <Education
-          education={education}
-          onAdd={addEducation}
-          onChange={updateEducation}
-          onRemove={removeEducation}
-        />
-        <Experience 
-           experience={experience}
-          onAdd={addExperience}
-          onChange={updateExperience}
-          onRemove={removeExperience}
-        />
-      </div>
-      <Preview info={info} education={education} experience = {experience}/>
-    </main>
+    <GeneralInfo info={info} onChange={setInfo} />
+    <Education education={education} onAdd={addEducation}
+      onChange={updateEducation} onRemove={removeEducation} />
+    <Experience experience={experience} onAdd={addExperience}
+      onChange={updateExperience} onRemove={removeExperience} />
+  </div>
+
+  <div className="self-start lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-auto print:static print:max-h-none print:overflow-visible">
+    <Preview info={info} education={education} experience={experience} />
+  </div>
+</main>
   );
 }
 
