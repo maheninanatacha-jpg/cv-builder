@@ -22,6 +22,11 @@ function Education({ education, onAdd, onChange, onRemove }) {
               onChange={(value) => onChange(item.id, name, value)}
             />
           ))}
+          {item.endDate && item.startDate && new Date(item.endDate) < new Date(item.startDate) && (
+            <p className="text-sm text-red-700">
+              La date de fin doit être après la date de début.
+            </p>
+          )}
           <button type="button" onClick={() => onRemove(item.id)} className="cursor-pointer text-sm font-semibold text-red-700 hover:underline">
             Supprimer
           </button>
